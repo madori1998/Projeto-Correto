@@ -1,0 +1,708 @@
+/* ==========================================================================
+   1. RESET GERAL E DIRETIVAS DO MOTOR DE RENDERIZAÇÃO
+   ========================================================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+}
+
+body {
+    display: flex;
+    height: 100vh;
+    background-color: #0b1a2e; /* Marinho Profundo Core */
+    overflow: hidden; 
+}
+
+/* ==========================================================================
+   2. NAVEGAÇÃO LATERAL (SIDEBAR NAVIGATION)
+   ========================================================================== */
+#menu {
+    background-color: #0b1a2e;
+    width: 240px;
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0; /* Bloqueio de esmagamento lateral */
+}
+
+#logo {
+    height: 80px;
+    display: flex;
+    align-self: center;
+    padding: 0 25px;
+    margin-top: 30px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+#logo img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+}
+
+#navagacao ul {
+    list-style: none;
+    padding: 20px 12px;
+}
+
+.item-menu {
+    padding: 12px 16px;
+    font-size: 0.9rem;
+    color: #94a3b8;
+    cursor: pointer;
+    border-radius: 6px;
+    margin-bottom: 4px;
+    transition: all 0.2s;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.item-menu:hover {
+    background-color: rgba(255, 255, 255, 0.05);
+    color: #f8fafc;
+}
+
+.item-menu.ativo {
+    background-color: #1e3a8a; /* Azul Médio Ativo */
+    color: #ffffff;
+    font-weight: 600;
+}
+
+/* ==========================================================================
+   3. CHASSIS PRINCIPAL E COMPONENTES ESTRUTURAIS (AZUL GELO LAYERING)
+   ========================================================================== */
+.container {
+    background-color: #f0f7ff; 
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    overflow-x: auto; /* Fallback de rolagem para resoluções subdimensionadas */
+    margin-top: 30px;
+    border-radius: 20px 0 0 0;
+    box-shadow: -10px 0 30px rgba(0, 0, 0, 0.1);
+}
+
+.bloco-padrao {
+    background-color: #ffffff;
+    border-radius: 8px;
+    padding: 25px;
+    border: 1px solid #d1e3f8;
+    flex-shrink: 0;
+}
+
+.bloco-padrao h3 {
+    font-size: 1rem;
+    color: #1e293b;
+    font-weight: 700;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+}
+
+/* Bloco de Boas-Vindas (Header Contextual) */
+#saudacao.bloco-padrao {
+    border: none;
+    margin: 40px 40px 0 40px;
+    min-width: 900px; /* Alinhamento com a largura mínima do viewport core */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+#saudacao h1 {
+    font-size: 1.8rem;
+    color: #0f172a;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+/* ==========================================================================
+   4. DISTRIBUIÇÃO E GRIDS DE PROTEÇÃO DO CONTEÚDO (ANTI-BREAKOUT PIPELINE)
+   ========================================================================== */
+#conteudo {
+    padding: 30px 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    min-width: 900px; /* Métrica de proteção estrutural contra quebra de linha de dados */
+}
+
+.linha-principal {
+    display: grid;
+    grid-template-columns: 1fr 350px;
+    gap: 30px;
+}
+
+.coluna-esquerda {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    min-width: 0; /* Injeção preventiva para permitir truncamento de texto em layouts flexbox */
+}
+
+/* MATRIX DE METRIFICAÇÃO (DASHBOARD CARDS) */
+#dashboard {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+}
+
+.cartao {
+    background-color: #ffffff;
+    border: 1px solid #d1e3f8;
+    border-radius: 8px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+}
+
+.cartao small {
+    font-size: 0.75rem;
+    color: #64748b;
+    font-weight: 600;
+    text-transform: uppercase;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.cartao strong {
+    font-size: 1.6rem;
+    color: #1e3a8a;
+    font-weight: 700;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* ==========================================================================
+   5. COMPONENTES DE LISTAGEM (CORTES INTELIGENTES E HOVER DE EXPANSÃO)
+   ========================================================================== */
+.item-lista {
+    display: flex;
+    align-items: center;
+    padding: 14px 16px;
+    background-color: #f8fbff;
+    border: 1px solid #e1efff;
+    border-radius: 6px;
+    margin-bottom: 8px;
+    transition: background 0.2s;
+    min-width: 0;
+}
+
+.item-lista:hover {
+    background-color: #eff6ff;
+}
+
+/* Badges Fixas Orientadas por Tipo/Ação */
+.label-tipo, 
+.label-acao {
+    font-size: 0.65rem;
+    font-weight: 800;
+    color: #3b82f6;
+    background-color: #dbeafe;
+    padding: 4px 8px;
+    border-radius: 4px;
+    min-width: 60px;
+    text-align: center;
+    margin-right: 15px;
+    flex-shrink: 0; /* Imunidade contra compressão de layout */
+}
+
+/* Rótulo de Dados Principal com Truncamento Reversível */
+.label-principal {
+    flex: 1;
+    font-size: 0.95rem;
+    color: #1e293b;
+    font-weight: 500;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin-right: 15px;
+}
+
+/* Reversão dinâmica de truncamento via pseudo-classe hover */
+.label-principal:hover {
+    white-space: normal;
+    overflow: visible;
+    width: auto;
+}
+
+.label-data, 
+.label-meta {
+    font-size: 0.8rem;
+    color: #94a3b8;
+    font-weight: 400;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+/* AREA DE ANALYTICS (GRAFICOS VIRTUALIZADOS) */
+#estatisticas {
+    min-height: 250px;
+}
+
+.area-grafico {
+    height: 150px;
+    background-color: #f0f7ff;
+    border: 1px dashed #3b82f6;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #3b82f6;
+    font-size: 0.9rem;
+    white-space: nowrap;
+}
+
+/* Personalização do Sistema de Barras de Rolagem (Webkit Engine Override) */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+
+/* ==========================================================================
+   6. ELEMENTOS DE ENTRADA (INPUTS), BOTÕES E COMPONENTES FORMULÁRIOS
+   ========================================================================== */
+.btn-primario {
+    background-color: #3b82f6;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+    white-space: nowrap;
+    margin-left: auto;
+}
+.btn-primario:hover { background-color: #2563eb; }
+
+.btn-secundario {
+    background-color: #ffffff;
+    color: #1e293b;
+    border: 1px solid #d1e3f8;
+    padding: 10px 16px;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+    white-space: nowrap;
+}
+.btn-secundario:hover { background-color: #f8fbff; border-color: #3b82f6; color: #3b82f6; }
+
+.btn-texto {
+    background: none;
+    border: none;
+    color: #3b82f6;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+.btn-texto:hover { color: #1e3a8a; text-decoration: underline; }
+
+.barra-ferramentas {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.grupo-busca {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    border: 1px solid #d1e3f8;
+    border-radius: 6px;
+    padding: 0 15px;
+    background-color: #f8fbff;
+    transition: border-color 0.2s, background-color 0.2s;
+}
+.grupo-busca:focus-within {
+    border-color: #3b82f6;
+    background-color: #ffffff;
+}
+
+.icone-busca { 
+    height: 30px; 
+    margin-right: 10px; 
+}
+
+.input-padrao {
+    flex: 1;
+    border: none;
+    padding: 12px 0;
+    font-size: 0.95rem;
+    color: #1e293b;
+    background: transparent;
+    outline: none;
+}
+.input-padrao::placeholder { color: #94a3b8; }
+
+/* ==========================================================================
+   7. MATRIZES DE DADOS E TABELAS DATAGRID
+   ========================================================================== */
+.container-tabela {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.tabela-padrao {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.tabela-padrao th {
+    font-size: 0.8rem;
+    color: #64748b;
+    font-weight: 700;
+    text-transform: uppercase;
+    padding: 15px 12px;
+    border-bottom: 2px solid #d1e3f8;
+    white-space: nowrap;
+}
+
+#corpoTabela {
+    width: 100%;
+}
+
+.tabela-padrao td {
+    font-size: 0.95rem;
+    color: #1e293b;
+    padding: 16px 12px;
+    border-bottom: 1px solid #e1efff;
+    white-space: nowrap;
+}
+
+.tabela-padrao tbody tr { transition: background 0.2s; }
+.tabela-padrao tbody tr:hover { background-color: #f8fbff; }
+
+/* Mapeamento de Status Semânticos */
+.tag {
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 6px 10px;
+    border-radius: 6px;
+    display: inline-block;
+    text-transform: uppercase;
+}
+.tag-ativo { color: #166534; background-color: #dcfce7; }
+.tag-pendente { color: #9a3412; background-color: #ffedd5; }
+.tag-inativo { color: #991b1b; background-color: #fee2e2; }
+
+/* ==========================================================================
+   8. DICIONÁRIO DE DESIGN DE APÓLICES POR LINHA DE NEGÓCIO (INSURANCE SCHEMES)
+   ========================================================================== */
+.seguro-auto { background-color: #e3f2fd; color: #0d47a1; }
+.seguro-vida { background-color: #fce4ec; color: #c2185b; }
+.seguro-residencia { background-color: #e8f5e9; color: #1b5e20; }
+.seguro-saude { background-color: #e0f7fa; color: #006064; }
+.seguro-empresarial { background-color: #f3e5f5; color: #4a148c; }
+.seguro-frota { background-color: #fff3e0; color: #e65100; }
+
+/* REPASSE DE COMISSÕES (FINANCIAL BADGES) */
+.badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    text-align: center;
+    width: fit-content;
+}
+.status-pago { background-color: #d4edda; color: #155724; border: 1px solid #c3e6cb; }
+.status-pendente { background-color: #fff3cd; color: #856404; border: 1px solid #ffeeba; }
+.status-estornado { background-color: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; }
+
+/* CONTROLADORES DE FLUXO DE FORMULÁRIO */
+.form-comissao .input-linha-inteira { grid-column: span 2; }
+.form-comissao .divisor-formulario {
+    grid-column: span 2;
+    margin: 10px 0;
+    border-top: 1px dashed #e0e0e0;
+}
+.form-comissao .acoes-cadastro-usuario { grid-column: span 2; margin-top: 15px; }
+
+/* ==========================================================================
+   9. SUBSISTEMAS E ABAS OPERACIONAIS (COMMISSIONS & LEDGER VIEWS)
+   ========================================================================== */
+#colunas {
+    flex: 1;
+    display: flex;
+    flex-direction: row;
+}
+
+.coluna {
+    margin: 40px 20px 20px 40px;
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+}
+
+.direita { display: grid; gap: 20px; flex-grow: 1; }
+.esquerda { display: grid; gap: 20px; }
+
+#detalhamento .container-tabela {
+    max-height: 350px;
+    overflow-y: auto;
+}
+
+#listaComissoesRecentes {
+    max-height: 300px;
+    overflow-y: auto;
+    padding-right: 5px;
+}
+
+#gerenciador {
+    margin: 40px 20px 20px 40px;
+    display: flex;
+    flex-direction: column;
+    min-width: 900px;
+}
+
+/* SUBSISTEMA: ENGINE DE CALENDÁRIO GESTOR */
+.mes {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.mes button {
+    background: transparent;
+    border: none;
+    padding: 10px;
+}
+
+.mes button:hover {
+    background-color: #3b83f656;
+    transition: background 0.3s;
+}
+
+.dias-da-semana {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    text-align: center;
+    margin-bottom: 8px;
+}
+
+.dias-numeral {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    text-align: center;
+}
+
+.dias-numeral p {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center; 
+    align-items: center;
+    margin: auto;
+    font-weight: 450;
+}
+
+.cinza { color: #64748b; }
+.selecao { background-color: #3b83f6db; color: #1e3a8a; }
+
+.dias-numeral p:hover {
+    background-color: #3b83f657;
+    color: #2563eb;
+    font-weight: 550;
+    transition: background 0.2s;
+}
+
+/* COMPONENTE: SUBSISTEMA DE PAINÉIS ADICIONAIS */
+#painel {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    height: fit-content;
+    margin-top: 20px;
+}
+
+#painel h3 { text-align: center; }
+.resumo { display: grid; grid-template-columns: 1fr 1fr; }
+.resumo .cartao { margin: 5px; }
+.resumo .cartao strong { font-size: 100%; }
+
+/* PARAMETRIZAÇÃO ISOLADA DO FORMULÁRIO DE COMISSÃO */
+.form-comissao {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+    margin-top: 20px;
+    width: inherit;
+}
+
+.linha-form { display: grid; gap: 8px; }
+.oculto { display: none; }
+.grupo-input { display: grid; gap: 6px; }
+#cliente input { min-width: 400px; }
+
+.grupo-input label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #64748b;
+    letter-spacing: 0.3px;
+}
+
+.form-comissao .grupo-input:nth-child(1) { grid-column: span 1; }
+.form-comissao .grupo-input:nth-child(2) { grid-column: span 1; }
+.form-comissao .grupo-input:last-of-type { grid-column: span 2; }
+
+.acoes-form {
+    grid-column: span 2;
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 10px;
+    padding-top: 15px;
+    border-top: 1px solid #e1efff;
+}
+
+.acoes-form .btn-primario {
+    box-shadow: 0 4px 10px rgba(59, 130, 246, 0.2);
+}
+
+#gerenciador:hover {
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.05);
+    transition: 0.2s;
+}
+
+/* Sobrescrita de escopo (Borders e resets específicos de Inputs) */
+.grupo-busca .input-padrao {
+    border: none !important;
+    background: transparent !important;
+}
+
+.form-comissao .input-padrao {
+    border: 1px solid #d1e3f8;
+    background-color: #f8fbff;
+    padding: 12px;
+    border-radius: 6px;
+    transition: all 0.2s;
+}
+
+.form-comissao .input-padrao:focus {
+    border-color: #3b82f6;
+    background-color: #ffffff;
+    box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.15);
+}
+
+/* ==========================================================================
+   10. VIEWPORT: AUTOGESTÃO DE PERFIL (CLEAN PROFILE MATRIX)
+   ========================================================================== */
+#perfil-clean {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 30px 40px;
+    min-width: 900px;
+}
+
+.perfil-topo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.perfil-info {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.avatar {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background-color: #dbeafe;
+}
+
+.perfil-email {
+    font-size: 0.85rem;
+    color: #64748b;
+}
+
+.perfil-form-clean {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.perfil-seguranca {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.seguranca-info p {
+    font-size: 0.85rem;
+    color: #64748b;
+}
+
+/* ==========================================================================
+   11. BUFFER DE INTERCEPTAÇÃO BINÁRIA (OCR / PDF DROPAZONE AREA)
+   ========================================================================== */
+#telaCadastro {
+    margin: 40px 40px 20px 40px;
+    min-width: 900px;
+    display: flex;
+    flex-direction: column;
+    display: none; /* Estado padrão inicial em runtime */
+}
+
+.area-upload-pdf {
+    background-color: #f8fbff; 
+    border: 2px dashed #3b82f6; 
+    padding: 25px 15px; 
+    border-radius: 6px; 
+    text-align: center;
+    transition: background 0.2s;
+    margin-top: 10px;
+}
+
+.area-upload-pdf:hover {
+    background-color: #eff6ff; 
+}
+
+/* Captura de Drag and Drop Event via JavaScript */
+.area-upload-pdf.dragover {
+    border-color: #3b82f6 !important;
+    background-color: #eff6ff !important;
+    cursor: copy;
+}
+
+.area-upload-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.status-pdf {
+    display: block; 
+    margin-top: 10px; 
+    font-weight: 600; 
+    font-size: 0.85rem;
+}
+
+/* Feedback do Processamento OCR */
+.status-processando { color: #d97706; }
+.status-sucesso { color: #166534; }
+
+#formApolice {
+    margin-top: 0;
+}

@@ -1,0 +1,142 @@
+<!-- tela-apolices.html -->
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../css/tela-style.css">
+    <title>Apólices | UnaMais</title>
+</head>
+<body>
+    <aside id="menu">
+        <section id="logo">
+            <img src="../images/logo.png" alt="Logo Corretora">
+        </section>
+        <section id="navegacao">
+            <ul>
+                <li class="item-menu"       pagina="/dashboard">Dashboard</li>
+                <li class="item-menu ativo" pagina="/apolices">Apólices</li>
+                <li class="item-menu"       pagina="/clientes">Clientes</li>
+                <li class="item-menu"       pagina="/comissoes">Comissões</li>
+                <li class="item-menu"       pagina="/perfil">Meu Perfil</li>
+            </ul>
+        </section>
+    </aside>
+
+    <main class="container">
+        <section id="saudacao" class="bloco-padrao">
+            <h1 id="tituloPagina">Gerenciar Apólices</h1>
+            <button class="btn-primario" id="btnNovaApolice">+ Nova Apólice</button>
+        </section>
+
+        <section id="conteudo">
+            <div class="bloco-padrao">
+                <div class="barra-ferramentas">
+                    <div class="grupo-busca">
+                        <img class="icone-busca" src="../images/procurar.png" alt="Buscar">
+                        <input type="text" id="inputBusca" class="input-padrao" placeholder="Buscar por nome...">
+                    </div>
+                    <button class="btn-secundario">Filtros</button>
+                    <button class="btn-secundario">Exportar</button>
+                </div>
+
+                <div class="container-tabela">
+                    <table class="tabela-padrao">
+                        <thead>
+                            <tr>
+                                <th>Nome do Cliente</th>
+                                <th>Número da Apólice</th>
+                                <th>Seguradora</th>
+                                <th>Tipo</th>
+                                <th>Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody id="corpoTabela"></tbody>
+                    </table>
+
+                    <div id="containerPaginacao" class="barra-ferramentas" ></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="oculto" id="telaCadastro">
+            <div class="cartao">
+                <div class="area-upload-header">
+                    <h3>1. Ler PDF</h3>
+                    <button id="btnVoltarLista" class="btn-secundario">← Voltar</button>
+                </div>
+                <p>Anexe a apólice para preencher os dados ao lado de forma automática.</p>
+                <div class="area-upload-pdf" id="dropZone">
+                    <input type="file" id="uploadPdf" accept=".pdf">
+                    <span id="statusPdf" class="status-pdf"></span>
+                </div>
+            </div>
+
+            <div class="cartao">
+                <h3>2. Dados da Apólice</h3>
+
+                <form id="formApolice" class="form-comissao">
+                    <div class="grupo-input">
+                        <label>Nome do Cliente</label>
+                        <input type="text" id="formNome" name="nomeCliente" class="input-padrao" required>
+                    </div>
+                    <div class="grupo-input">
+                        <label>CPF do Cliente</label>
+                        <input type="text" id="formCpf" name="cpfCliente" class="input-padrao" required>
+                    </div>
+                    <div class="grupo-input">
+                        <label>Companhia (Seguradora)</label>
+                        <input type="text" id="formCompanhia" name="companhiaSeguro" class="input-padrao" required>
+                    </div>
+                    <div class="grupo-input">
+                        <label>Número da Apólice</label>
+                        <input type="text" id="formNumero" name="numeroApolice" class="input-padrao" required>
+                    </div>
+                    <div class="grupo-input">
+                        <label>Valor Total da Apólice (R$)</label>
+                        <input type="number" step="0.01" id="formValorApolice" name="valorTotal" class="input-padrao" required>
+                    </div>
+                    <div class="grupo-input">
+                        <label>Início da Vigência</label>
+                        <input type="date" id="formInicioVigencia" name="inicioVigencia" class="input-padrao" required>
+                    </div>
+                    <div class="grupo-input">
+                        <label>Fim da Vigência</label>
+                        <input type="date" id="formFimVigencia" name="fimVigencia" class="input-padrao" required>
+                    </div>
+                    <div class="grupo-input">
+                        <label>Tipo do Seguro</label>
+                        <select id="formTipo" name="tipoSeguro" class="input-padrao" required>
+                            <option value="">Selecione...</option>
+                            <option value="Automóvel">Automóvel</option>
+                            <option value="Residencial">Residencial</option>
+                            <option value="Vida">Vida</option>
+                            <option value="Saúde">Saúde</option>
+                            <option value="Empresarial">Empresarial</option>
+                            <option value="Frota">Frota</option>
+                        </select>
+                    </div>
+                    <div class="grupo-input">
+                        <label>Nome do Corretor</label>
+                        <select id="produtor" name="nomeCorretor" class="input-padrao" required>
+                            <option value="">Selecione um corretor...</option>
+                        </select>
+                    </div>
+                    <div class="grupo-input">
+                        <label>Comissão (%)</label>
+                        <input type="number" step="0.01" id="formPorcentagem" name="porcentagemComissao" class="input-padrao" required>
+                    </div>
+
+                    <div class="acoes-form">
+                        <button type="button" class="btn-primario" id="btnLimparForm">Limpar Formulário</button>
+                        <button type="submit" class="btn-primario">Salvar Apólice</button>
+                    </div>
+                </form>
+            </div>
+        </section>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.min.js"></script>
+        <script src="../js/navegacao.js"></script>
+        <script src="../js/gerenciador-apolices.js"></script>
+    </main>
+</body>
+</html>

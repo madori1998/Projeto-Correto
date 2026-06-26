@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Comissões | UnaMais</title>
+    <link rel="stylesheet" href="../css/tela-style.css">
+</head>
+<body>
+
+    <aside id="menu">
+        <section id="logo">
+            <img src="../images/logo.png" alt="Logo Corretora">
+        </section>
+        <section id="navegacao">
+            <ul>
+                <li class="item-menu"       pagina="/dashboard">Dashboard</li>
+                <li class="item-menu"       pagina="/apolices">Apólices</li>
+                <li class="item-menu"       pagina="/clientes">Clientes</li>
+                <li class="item-menu ativo" pagina="/comissoes">Comissões</li>
+                <li class="item-menu"       pagina="/perfil">Meu Perfil</li>
+            </ul>
+        </section>
+    </aside>
+
+    <main class="container">
+
+        <section id="saudacao" class="bloco-padrao">
+            <h1>Comissões</h1>
+            <div class="barra-ferramentas">
+                <select id="filtroProdutor" class="btn-secundario">
+                    <option value="Todos">Todos os produtores</option>
+                </select>
+            </div>
+        </section>
+
+        <section id="gerenciador" class="bloco-padrao" data-aba-adm="gerenciador">
+            <h3>Gerenciar Comissão</h3>
+
+            <div id="aviso-comissao" class="aviso oculto">
+                Já existe uma comissão cadastrada para este cliente. Você está editando.
+            </div>
+
+            <form class="form-comissao">
+                <div class="linha-form">
+                    <div class="grupo-input">
+                        <label for="busca-apolice">Cliente / Apólice</label>
+                        <input type="text" id="busca-apolice" name="busca-apolice" class="input-padrao" placeholder="Buscar cliente ou apólice..." list="lista-segurados-sugestao">
+                        <datalist id="lista-segurados-sugestao"></datalist>
+                    </div>
+
+                    <div class="grupo-input">
+                        <label for="produtor-form">Produtor</label>
+                        <select id="produtor-form" name="produtor-form" class="input-padrao">
+                            <option value="">Selecione um produtor...</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="linha-form">
+                    <div class="grupo-input">
+                        <label for="valor">Valor (R$)</label>
+                        <input type="number" id="valor" name="valor" class="input-padrao">
+                    </div>
+
+                    <div class="grupo-input">
+                        <label for="porcentagem">Porcentagem (%)</label>
+                        <input type="number" id="porcentagem" name="porcentagem" class="input-padrao">
+                    </div>
+
+                    <div class="grupo-input">
+                        <label for="status">Status</label>
+                        <select id="status" name="status" class="input-padrao">
+                            <option value="Pago">Pago</option>
+                            <option value="Pendente">Pendente</option>
+                            <option value="Estornado">Estornado</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="acoes-form">
+                    <button type="submit" class="btn-primario">Salvar</button>
+                    <button type="button" class="btn-secundario">Limpar</button>
+                </div>
+            </form>
+        </section>
+
+        <div id="colunas">
+
+            <div class="coluna esquerda">
+
+                <section class="bloco-padrao" id="calendario">
+                    <div class="mes">
+                        <button id="btnMesAnterior">&#8249;</button>
+                        <h2 id="nomeMes">Carregando...</h2>
+                        <button id="btnProximoMes">&#8250;</button>
+                    </div>
+
+                    <div class="dias-da-semana">
+                        <p>Seg</p><p>Ter</p><p>Qua</p><p>Qui</p><p>Sex</p><p>Sab</p><p>Dom</p>
+                    </div>
+
+                    <div class="dias-numeral" id="containerDias">
+                        <p class="cinza">28</p><p class="cinza">29</p><p class="cinza">30</p>
+                        <p class="dia">01</p><p class="dia">02</p><p class="dia">03</p><p class="dia">04</p>
+                        <p class="dia">05</p><p class="dia">06</p><p class="dia">07</p><p class="dia">08</p>
+                        <p class="dia">09</p><p class="dia">10</p><p class="dia">11</p><p class="dia">12</p>
+                        <p class="dia">13</p><p class="dia">14</p><p class="dia">15</p><p class="dia">16</p>
+                        <p class="dia">17</p><p class="dia">18</p><p class="dia">19</p><p class="dia">20</p>
+                        <p class="dia">21</p><p class="dia">22</p><p class="dia">23</p><p class="dia">24</p>
+                        <p class="dia">25</p><p class="dia">26</p><p class="dia">27</p><p class="dia">28</p>
+                        <p class="dia">29</p><p class="dia">30</p><p class="dia">31</p>
+                    </div>
+                </section>
+
+                <section class="bloco-padrao" id="painel">
+                    <h3>Resumo</h3>
+                    <div class="resumo">
+                        <div class="cartao"><small>Total</small>      <strong id="resumoTotal">R$ 0,00</strong></div>
+                        <div class="cartao"><small>A Receber</small>  <strong id="resumoAReceber">R$ 0,00</strong></div>
+                        <div class="cartao"><small>Pago</small>       <strong id="resumoPago">R$ 0,00</strong></div>
+                        <div class="cartao"><small>Estornado</small>  <strong id="resumoEstornado">R$ 0,00</strong></div>
+                    </div>
+                </section>
+
+                <section class="bloco-padrao" id="estatisticas">
+                    <h3>Comissões por Mês</h3>
+                    <div class="area-grafico">Espaço para tabelas</div>
+                </section>
+
+            </div>
+
+            <div class="coluna direita">
+
+                <section id="detalhamento" class="bloco-padrao">
+                    <h3>Detalhamento de Comissões</h3>
+                    <div class="container-tabela">
+                        <table class="tabela-padrao">
+                            <thead>
+                                <tr>
+                                    <th>Cliente</th>
+                                    <th>Tipo</th>
+                                    <th>Valor</th>
+                                    <th>Status</th>
+                                    <th>Data</th>
+                                </tr>
+                            </thead>
+                            <tbody id="corpoTabelaComissoes"></tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <aside id="comissoes" class="bloco-padrao">
+                    <h3>Comissões Recentes</h3>
+                    <div class="container-tabela">
+                        <table class="tabela-padrao">
+                            <thead>
+                                <tr>
+                                    <th>Cliente</th>
+                                    <th>Valor</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="lista-comissoes-recentes"></tbody>
+                        </table>
+                    </div>
+                </aside>
+
+            </div>
+
+        </div>
+
+    </main>
+
+    <script src="../js/calendario.js"></script>
+    <script src="../js/navegacao.js"></script>
+    <script src="../js/comissoes.js"></script>
+</body>
+</html>

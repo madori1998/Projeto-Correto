@@ -1,0 +1,204 @@
+/* ==========================================================================
+   1. RESET GERAL E DIRETIVAS PADRÃO DA VIEWPORT
+   ========================================================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    /* Camada dupla de background: Gradiente de atenuação opaca + Imagem rasterizada de fundo */
+    background:
+        linear-gradient(rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0.5)),
+        url('../images/fundo-site-corretora-login.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+/* ==========================================================================
+   2. COMPONENTES E CHASSIS REUTILIZÁVEIS (PADRÃO GLASSMORPHISM)
+   ========================================================================== */
+form, 
+.container-recuperar {
+    width: 90%;
+    max-width: 360px;
+    background: rgba(255, 255, 255, 0.3);
+    /* Atributos normativos de difração óptica para efeito de vidro fosco */
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    padding: 40px 30px;
+    border-radius: 20px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+/* Diretivas Tipográficas Principais */
+h1, 
+.container-recuperar h2 {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 500;
+    font-size: 30px;
+    text-align: center;
+    color: #1d1d1f; /* Paleta de contraste escuro para leitura (Apple Standard) */
+}
+
+.container-recuperar h2 {
+    font-size: 26px;
+    margin-bottom: 5px;
+}
+
+/* Estruturas de Input Group e Labels */
+.campo-input, 
+.grupo-input {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.grupo-input label {
+    font-size: 13px;
+    color: #1d1d1f;
+    font-weight: 500;
+    padding-left: 4px;
+}
+
+/* Inputs Padronizados e Estados de Interação */
+#email, 
+#senha, 
+.grupo-input input {
+    width: 100%;
+    padding: 14px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.4);
+    border: rgba(216, 219, 237, 0.445) solid 1px;
+    font-size: 14px;
+    color: #1d1d1f;
+    font-family: 'Inter', sans-serif;
+    transition: all 0.2s ease;
+}
+
+#email::placeholder, 
+#senha::placeholder, 
+.grupo-input input::placeholder {
+    color: #6e6e73;
+}
+
+/* Pseudo-classe de Foco: Feedback visual e anel de acessibilidade */
+#email:focus, 
+#senha:focus, 
+.grupo-input input:focus {
+    background: rgba(255, 255, 255, 0.6);
+    border-color: rgba(0, 113, 227, 0.5);
+    box-shadow: 0 0 0 3px rgba(0, 113, 227, 0.15);
+    outline: none;
+}
+
+/* Botões de Ação Primária e Micro-interações */
+#btn-entrar, 
+.container-recuperar button {
+    background: rgba(0, 113, 227, 0.9);
+    color: white;
+    padding: 14px;
+    border-radius: 12px;
+    border: none;
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    width: 100%;
+}
+
+#btn-entrar:hover, 
+.container-recuperar button:hover {
+    background: rgba(0, 113, 227, 1);
+}
+
+/* Efeito tátil reativo na ativação do clique */
+#btn-entrar:active, 
+.container-recuperar button:active {
+    transform: scale(0.98);
+}
+
+/* Links e Âncoras Navegacionais */
+#link-esquecer-senha, 
+.link-voltar {
+    text-align: center;
+    text-decoration: none;
+    color: #0071e3;
+    font-size: 14px;
+    transition: color 0.2s ease;
+}
+
+#link-esquecer-senha:hover, 
+.link-voltar:hover {
+    text-decoration: underline;
+}
+
+/* ==========================================================================
+   3. ELEMENTOS EXCLUSIVOS DA VIEW DE LOGIN
+   ========================================================================== */
+.logo {
+    width: 100px;
+    align-self: center;
+}
+
+/* ==========================================================================
+   4. ELEMENTOS EXCLUSIVOS DA VIEW DE RECUPERAÇÃO DE CREDENCIAIS
+   ========================================================================== */
+.pergunta-texto {
+    background: rgba(255, 255, 255, 0.5);
+    border-left: 4px solid #0071e3; /* Indicador visual de destaque lateral */
+    padding: 12px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-style: italic;
+    color: #1d1d1f;
+    line-height: 1.4;
+}
+
+/* Diretiva de Ocultação Estrutural com Prioridade Máxima de Sobrescrita */
+.escondido {
+    display: none !important;
+}
+
+/* ==========================================================================
+   5. COMPORTAMENTO DE RESPONSIVIDADE (MEDIA QUERIES - MOBILE VIEWPORTS)
+   ========================================================================== */
+@media (max-width: 768px) {
+    form, 
+    .container-recuperar {
+        width: 90%;
+        padding: 30px 25px;
+        border-radius: 16px;
+        background: rgba(255, 255, 255, 0.5); /* Aumento da opacidade base para melhorar legibilidade */
+        gap: 16px;
+    }
+
+    h1, 
+    .container-recuperar h2 {
+        font-size: 22px;
+    }
+
+    /* Redimensionamento de alvos de toque para adequação aos guidelines mobile (Hit Targets) */
+    #email, 
+    #senha, 
+    .grupo-input input, 
+    #btn-entrar, 
+    .container-recuperar button {
+        padding: 16px;
+        font-size: 16px;
+    }
+
+    .logo {
+        width: 90px;
+    }
+}

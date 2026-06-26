@@ -1,0 +1,97 @@
+<!-- tela-clientes.html -->
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../css/tela-style.css">
+    <title>Clientes | UnaMais</title>
+</head>
+<body>
+    <aside id="menu">
+        <section id="logo">
+            <img src="../images/logo.png" alt="Logo Corretora">
+        </section>
+        <section id="navegacao">
+            <ul>
+                <li class="item-menu"       pagina="/dashboard">Dashboard</li>
+                <li class="item-menu"       pagina="/apolices">Apólices</li>
+                <li class="item-menu ativo" pagina="/clientes">Clientes</li>
+                <li class="item-menu"       pagina="/comissoes">Comissões</li>
+                <li class="item-menu"       pagina="/perfil">Meu Perfil</li>
+            </ul>
+        </section>
+    </aside>
+
+    <main class="container">
+        <section id="saudacao" class="bloco-padrao">
+            <h1 id="tituloPagina">Gerenciar Clientes</h1>
+        </section>
+
+        <section id="conteudo">
+            <div class="bloco-padrao">
+                <div class="barra-ferramentas">
+                    <div class="grupo-busca">
+                        <img class="icone-busca" src="../images/procurar.png" alt="Buscar">
+                        <input type="text" id="inputBusca" class="input-padrao" placeholder="Buscar por nome, CPF ou email...">
+                    </div>
+                    <button class="btn-secundario">Filtros</button>
+                    <button class="btn-secundario">Exportar</button>
+                </div>
+
+                <div class="container-tabela">
+                    <table class="tabela-padrao">
+                        <thead>
+                            <tr>
+                                <th>Nome do Cliente</th>
+                                <th>CPF / CNPJ</th>
+                                <th>Contato (Email/Tel)</th>
+                                <th>Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody id="corpoTabela"></tbody>
+                    </table>
+                </div>
+
+                <div id="containerPaginacao" class="barra-ferramentas"></div>
+            </div>
+        </section>
+
+        <section class="oculto" id="telaCadastro" style="display:none">
+            <div class="cartao">
+                <div class="area-upload-header">
+                    <h3>Dados do Cliente</h3>
+                    <button id="btnVoltarLista" class="btn-secundario">← Voltar</button>
+                </div>
+                <p>Insira ou atualize as informações cadastrais do cliente.</p>
+
+                <form id="formCliente" class="form-comissao">
+                    <div class="grupo-input">
+                        <label>Nome Completo / Razão Social</label>
+                        <input type="text" id="formNome" name="nome" class="input-padrao" required>
+                    </div>
+                    <div class="grupo-input">
+                        <label>CPF ou CNPJ</label>
+                        <input type="text" id="formCpf" name="cpf" class="input-padrao" required>
+                    </div>
+                    <div class="grupo-input">
+                        <label>E-mail de Contato</label>
+                        <input type="email" id="formEmail" name="email" class="input-padrao">
+                    </div>
+                    <div class="grupo-input">
+                        <label>Telefone / WhatsApp</label>
+                        <input type="text" id="formTelefone" name="telefone" class="input-padrao">
+                    </div>
+
+                    <div class="acoes-form">
+                        <button type="button" class="btn-primario" id="salvarCliente" onclick="salvarDadosNoBanco(event)">Salvar Cliente</button>
+                    </div>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <script src="../js/navegacao.js"></script>
+    <script src="../js/gerenciador-clientes.js"></script>
+</body>
+</html>

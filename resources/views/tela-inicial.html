@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../css/tela-style.css">
+    <title>Dashboard | UnaMais</title>
+</head>
+<body>
+    <aside id="menu">
+        <section id="logo">
+            <img src="../images/logo.png" alt="Logo Corretora">
+        </section>
+        <section id="navegacao">
+            <ul>
+                <li class="item-menu ativo" pagina="/dashboard">Dashboard</li>
+                <li class="item-menu"       pagina="/apolices">Apólices</li>
+                <li class="item-menu"       pagina="/clientes">Clientes</li>
+                <li class="item-menu"       pagina="/comissoes">Comissões</li>
+                <li class="item-menu"       pagina="/perfil">Meu Perfil</li>
+            </ul>
+        </section>
+    </aside>
+
+    <main class="container">
+        <section id="saudacao" class="bloco-padrao">
+            <h1>Olá, <span id="nomeUsuarioLogado">Carregando...</span>!</h1>
+        </section>
+
+        <section id="conteudo">
+            <div class="linha-principal">
+                <div class="coluna-esquerda">
+                    <section id="dashboard">
+                        <div class="cartao"><small>Total de Apólices</small>    <strong id="cardTotalApolices">0</strong></div>
+                        <div class="cartao"><small>Pagamentos Pendentes</small>  <strong id="cardPendentes">0</strong></div>
+                        <div class="cartao"><small>Renovações Próximas</small>  <strong id="cardRenovacoesContador">0</strong></div>
+                        <div class="cartao"><small>Receita Estimada</small>     <strong id="cardReceita">R$ 0,00</strong></div>
+                    </section>
+
+                    <section id="renovacoes" class="bloco-padrao">
+                        <h3>Próximas Renovações (Próximos 15 dias)</h3>
+                        <div id="containerRenovacoes">
+                            <p style="color:#888; padding: 10px;">Buscando renovações...</p>
+                        </div>
+                    </section>
+                </div>
+
+                <aside id="atividades" class="bloco-padrao">
+                    <h3>Atividades Recentes (Hoje)</h3>
+                    <div id="containerAtividades">
+                        <p style="color:#888; padding: 10px;">Buscando atualizações de hoje...</p>
+                    </div>
+                </aside>
+            </div>
+
+            <section id="estatisticas" class="bloco-padrao">
+                <h3>Análise de Desempenho Mensal</h3>
+                <div class="area-grafico">
+                    <p>Espaço reservado para visualização de dados</p>
+                </div>
+            </section>
+        </section>
+    </main>
+
+    <script src="../js/navegacao.js"></script>
+    <script src="../js/dashboard.js"></script>
+</body>
+</html>

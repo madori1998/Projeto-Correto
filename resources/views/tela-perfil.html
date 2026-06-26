@@ -1,0 +1,101 @@
+<!-- tela-perfil.html -->
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meu Perfil | UnaMais</title>
+    <link rel="stylesheet" href="../css/tela-style.css">
+</head>
+<body>
+    <aside id="menu">
+        <section id="logo">
+            <img src="../images/logo.png" alt="Logo Corretora">
+        </section>
+        <section id="navegacao">
+            <ul>
+                <li class="item-menu"       pagina="/dashboard">Dashboard</li>
+                <li class="item-menu"       pagina="/apolices">Apólices</li>
+                <li class="item-menu"       pagina="/clientes">Clientes</li>
+                <li class="item-menu"       pagina="/comissoes">Comissões</li>
+                <li class="item-menu ativo" pagina="/perfil">Meu Perfil</li>
+            </ul>
+        </section>
+    </aside>
+
+    <main class="container">
+        <section id="saudacao" class="bloco-padrao">
+            <h1>Meu Perfil</h1>
+            <div>
+                <button type="button" id="btnSalvarPerfil" class="btn-primario">Salvar Dados</button>
+                <button type="button" id="btnLogout" class="btn-secundario" style="background-color: #d9534f; color: white; border: none; margin-left: 10px;">Encerrar Sessão</button>
+            </div>
+        </section>
+
+        <div id="perfil-clean">
+            <section class="bloco-padrao perfil-topo">
+                <div class="perfil-info">
+                    <div class="avatar" id="avatarUsuario" style="background-size: cover; background-position: center;"></div>
+                    <div>
+                        <h2 id="nomeUsuarioLogado">Carregando...</h2>
+                        <p class="perfil-email" id="emailUsuarioLogado"></p>
+                    </div>
+                </div>
+                <input type="file" id="inputFotoPerfil" accept="image/*" style="display: none;">
+                <button type="button" id="btnAlterarFoto" class="btn-secundario">Alterar Foto</button>
+            </section>
+
+            <section class="bloco-padrao">
+                <h3>Informações Básicas</h3>
+                <form class="perfil-form-clean" id="formDadosBasicos">
+                    <div class="grupo-input">
+                        <label>Nome</label>
+                        <input type="text" class="input-padrao" id="inputNome">
+                    </div>
+                    <div class="grupo-input">
+                        <label>Email</label>
+                        <input type="email" class="input-padrao" id="inputEmail">
+                    </div>
+                    <div class="grupo-input">
+                        <label>Telefone</label>
+                        <input type="text" class="input-padrao" id="inputTelefone" placeholder="(11) 99999-9999">
+                    </div>
+                </form>
+            </section>
+
+            <section class="bloco-padrao perfil-seguranca" id="blocoSeguranca">
+                <div class="seguranca-info">
+                    <h3>Senha e Segurança</h3>
+                    <p id="textoSeguranca">Altere sua senha regularmente respondendo à sua pergunta secreta cadastrada.</p>
+                </div>
+                <button type="button" id="btnAbrirModalSenha" class="btn-secundario">Trocar senha</button>
+            </section>
+        </div>
+
+        <section class="bloco-padrao" id="secaoTrocaSenha" style="display: none; margin-top: 20px;">
+            <h3>Alteração de Senha</h3>
+            <form id="formTrocaSenha" style="display: grid; gap: 15px; margin-top: 15px;">
+                <div class="grupo-input">
+                    <label id="labelPerguntaSecreta">Pergunta Secreta: Carregando...</label>
+                    <input type="text" class="input-padrao" id="inputRespostaSecreta" placeholder="Sua resposta...">
+                </div>
+                <div class="grupo-input">
+                    <label>Nova Senha</label>
+                    <input type="password" class="input-padrao" id="inputNovaSenha" placeholder="Digite a nova senha">
+                </div>
+                <div class="grupo-input">
+                    <label>Confirmar Nova Senha</label>
+                    <input type="password" class="input-padrao" id="inputConfirmaSenha" placeholder="Repita a nova senha">
+                </div>
+                <div style="display: flex; gap: 10px;">
+                    <button type="submit" class="btn-primario">Confirmar Nova Senha</button>
+                    <button type="button" id="btnCancelarSenha" class="btn-secundario">Cancelar</button>
+                </div>
+            </form>
+        </section>
+    </main>
+
+    <script src="../js/navegacao.js"></script>
+    <script src="../js/perfil.js"></script>
+</body>
+</html>

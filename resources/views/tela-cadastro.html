@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro de Usuários | UnaMais</title>
+    <link rel="stylesheet" href="../css/tela-style.css">
+</head>
+<body>
+
+    <aside id="menu">
+        <section id="logo">
+            <img src="../images/logo.png" alt="Logo Corretora">
+        </section>
+        <section id="navegacao">
+            <ul>
+                <li class="item-menu"       pagina="/dashboard">Dashboard</li>
+                <li class="item-menu"       pagina="/apolices">Apólices</li>
+                <li class="item-menu"       pagina="/clientes">Clientes</li>
+                <li class="item-menu"       pagina="/comissoes">Comissões</li>
+                <li class="item-menu"       pagina="/perfil">Meu Perfil</li>
+            </ul>
+        </section>
+    </aside>
+
+    <main class="container">
+        <section id="saudacao" class="bloco-padrao">
+            <div>
+                <h1>Controle de Acesso</h1>
+                <p class="cinza">Cadastrar novo colaborador no sistema</p>
+            </div>
+        </section>
+
+        <section id="conteudo">
+            <div class="bloco-padrao">
+                <h3>Formulário de Cadastro</h3>
+
+                <form id="form-cadastro" class="form-comissao">
+                    
+                    <div class="grupo-input input-linha-inteira">
+                        <label for="nome">NOME COMPLETO</label>
+                        <input type="text" id="nome" class="input-padrao" placeholder="Nome completo do funcionário" required>
+                    </div>
+
+                    <div class="grupo-input">
+                        <label for="email">E-MAIL DE ACESSO</label>
+                        <input type="email" id="email" class="input-padrao" placeholder="nome@empresa.com" required>
+                    </div>
+
+                    <div class="grupo-input">
+                        <label for="perfil">PERFIL DO USUÁRIO</label>
+                        <select id="perfil" class="input-padrao" required>
+                            <option value="CORRETOR">Corretor</option>
+                            <option value="ADM">Administrador (ADM)</option>
+                        </select>
+                    </div>
+
+                    <div class="grupo-input">
+                        <label for="telefone">TELEFONE / WHATSAPP</label>
+                        <input type="text" id="telefone" class="input-padrao" placeholder="(11) 99999-9999" required>
+                    </div>
+
+                    <div class="grupo-input">
+                        <label for="senha">SENHA INICIAL</label>
+                        <input type="password" id="senha" class="input-padrao" placeholder="Mínimo de 6 caracteres" required>
+                    </div>
+
+                    <div class="divisor-formulario"></div>
+
+                    <div class="grupo-input">
+                        <label for="pergunta">PERGUNTA SECRETA</label>
+                        <input type="text" id="pergunta" class="input-padrao" placeholder="Ex: Nome do primeiro pet?" required>
+                    </div>
+
+                    <div class="grupo-input">
+                        <label for="resposta">RESPOSTA SECRETA</label>
+                        <input type="text" id="resposta" class="input-padrao" placeholder="A resposta deve ser exata" required>
+                    </div>
+
+                    <div class="acoes-form acoes-cadastro-usuario">
+                        <button type="submit" class="btn-primario">Salvar Usuário</button>
+                    </div>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <script src="../js/cadastro-usuario.js"></script>
+    <script src="../js/navegacao.js"></script>
+</body>
+</html>
